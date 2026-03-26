@@ -1,0 +1,89 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Queue;
+
+class graph1 {
+    ArrayList<ArrayList<Integer>> adjList;
+    int V;
+
+    graph1(int V) {
+        this.V = V;
+        adjList = new ArrayList<>();
+        for (int i = 0; i < V; i++) {
+            adjList.add(new ArrayList<>());
+        }
+    }
+    //Shortest
+    void shortest(int src){
+        int[] dist = new int[V];
+        Arrays.fill(dist, -1);
+        dist[src] =0;
+        Queue<Integer> q = new LinkedList<>();
+        q.add(src);
+        while(!q.isEmpty()){
+            int n = q.poll();
+            for(int neig : adjList.get(n)){
+                if(dist[neig] == -1){
+                    dist[neig] = dist[n]+1;
+                }
+                q.add(neig);
+            }
+        }
+        System.out.println(Arrays.toString(dist));
+    }
+
+    void addEdge(int u, int v) {
+        adjList.get(u).add(v);
+        adjList.get(v).add(u);
+    }
+
+    //BFS
+    void bfs(int start) {
+        boolean[] visited = new boolean[V];
+        Queue<Integer> q = new LinkedList<>();
+        visited[start] = true;
+        q.add(start);
+        while (!q.isEmpty()) {
+            int vertex = q.poll();
+            System.out.println(vertex + "");
+            for (int neighbour : adjList.get(vertex)) {
+                if (visited[neighbour] == false) {
+                    visited[neighbour] = true;
+                    q.add(neighbour);
+                }
+            }
+        }
+    }
+    //DFS
+    void dfs(int start, boolean[] visited){
+            visited[start] = true;
+            System.out.print(start + " ");
+        for (int neighbour : adjList.get(start)) {
+            if (!visited[neighbour]) {
+                dfs(neighbour, visited);
+            }
+        }
+    }
+}
+
+public class Graph {
+    public static void main(String[] args) {
+        graph1 g= new graph1(8);
+        g.addEdge(0,1);
+        g.addEdge(0,2);
+        g.addEdge(0,3);
+        g.addEdge(1,4);
+        g.addEdge(2,5);
+        g.addEdge(3,6);
+        g.addEdge(4,7);
+        g.addEdge(5,7);
+        g.addEdge(6,7);
+        System.out.println(g.adjList);
+        System.out.println();
+        boolean[] visited = new boolean[g.V];
+//        g.dfs(0, visited);
+//        System.out.println();
+        g.shortest(1);
+    }
+}
